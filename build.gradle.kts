@@ -1,14 +1,16 @@
 plugins {
     kotlin("multiplatform") version "2.4.21"
+    `maven-publish`
 
     id("io.kotest") version "6.2.7"
     id("com.google.devtools.ksp") version "2.3.14"
+    id("org.jetbrains.dokka") version "2.3.0"
 }
 
 group = "dk.rohdef.rfjs"
 version = "1.0-SNAPSHOT"
 
-description = "Models how a helper plan is represented"
+description = "A simple JavaScript parser for data extraction and analysis"
 
 repositories {
     mavenLocal()
@@ -49,4 +51,23 @@ kotlin {
     }
 
     jvmToolchain(25)
+}
+
+val javadocJar = tasks.register<Jar>("javadocJar") {
+    archiveClassifier.set("javadoc")
+    from(tasks.dokkaGeneratePublicationHtml.flatMap { it.outputDirectory })
+}
+
+publishing {
+    publications.withType<MavenPublication>().configureEach {
+        artifact(javadocJar)
+        pom {
+            name.set("RF Simple JS")
+            description.set(project.description)
+        }
+    }
+}
+
+tasks.named("assemble") {
+    dependsOn(javadocJar, "jvmSourcesJar")
 }
