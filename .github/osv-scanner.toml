@@ -1,0 +1,3 @@
+[[IgnoredVulns]]
+id = "GHSA-3pxv-7cmr-fjr4"
+reason = "No variant of XmlLayout is used or intended to be used."
