@@ -1,3 +1,11 @@
 [[IgnoredVulns]]
 id = "GHSA-3pxv-7cmr-fjr4"
 reason = "No variant of XmlLayout is used or intended to be used."
+
+[[IgnoredVulns]]
+id = "GHSA-6hg6-v5c8-fphq"
+reason = "SMTP, Socket, and Syslog appenders with nested TLS configuration are not used or intended to be used."
+
+[[IgnoredVulns]]
+id = "GHSA-445c-vh5m-36rj"
+reason = "Rfc5424Layout is not used or intended to be used."
