@@ -25,12 +25,28 @@ jobs:
       - name: Build
         run: ./gradlew build
       - name: Show test results
+        id: test-results
         if: always()
         uses: test-summary/action@v2
         with:
           paths: build/test-results/**/TEST-*.xml
           show: all
           folded: true
+          output: test-summary.md
+      - name: Add test summary
+        if: always() && steps.test-results.outcome == 'success'
+        env:
+          PASSED: ${{ steps.test-results.outputs.passed }}
+          FAILED: ${{ steps.test-results.outputs.failed }}
+          SKIPPED: ${{ steps.test-results.outputs.skipped }}
+          TOTAL: ${{ steps.test-results.outputs.total }}
+        run: |
+          {
+            printf '### Tests\n\nPassed: %s | Failed: %s | Skipped: %s | Total: %s\n\n' "$PASSED" "$FAILED" "$SKIPPED" "$TOTAL"
+            printf '<details>\n<summary>Show all test results</summary>\n\n'
+            cat test-summary.md
+            printf '\n</details>\n'
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: Upload test results
         if: always()
         uses: actions/upload-artifact@v7
@@ -80,5 +96,10 @@ jobs:
           OSV_RESULT: ${{ needs.osv.result }}
           SEMGREP_RESULT: ${{ needs.semgrep.result }}
         run: |
-          printf 'Build: %s\nOSV: %s\nSemgrep: %s\n' "$BUILD_RESULT" "$OSV_RESULT" "$SEMGREP_RESULT" | tee -a "$GITHUB_STEP_SUMMARY"
+          {
+            printf '### Build and security summary\n\n'
+            printf '| Check | Result |\n| --- | --- |\n'
+            printf '| Build and tests | %s |\n| OSV dependency scan | %s |\n| Semgrep source scan | %s |\n' "$BUILD_RESULT" "$OSV_RESULT" "$SEMGREP_RESULT"
+            printf '\nSee the corresponding job logs for scan details.\n'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
           [[ "$BUILD_RESULT" == success && "$OSV_RESULT" == success && "$SEMGREP_RESULT" == success ]]
