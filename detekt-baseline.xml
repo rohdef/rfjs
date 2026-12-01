@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>LargeClass:ALittleMoreTest.kt:ALittleMoreTest : FunSpec</ID>
+    <ID>LargeClass:AssignmentTest.kt:AssignmentTest : FunSpec</ID>
+    <ID>LargeClass:BitwiseTest.kt:BitwiseTest : FunSpec</ID>
+    <ID>LargeClass:BooleanLogicTest.kt:BooleanLogicTest : FunSpec</ID>
+    <ID>LargeClass:FunctionDefinitionTest.kt:FunctionDefinitionTest : FunSpec</ID>
+    <ID>LargeClass:JavaScriptGrammar.kt:JavaScriptGrammar : AbstractGrammar</ID>
+    <ID>LargeClass:LambdaTests.kt:LambdaTests : FunSpec</ID>
+    <ID>LargeClass:LogicExpressionTest.kt:LogicExpressionTest : FunSpec</ID>
+    <ID>LargeClass:SwitchTest.kt:SwitchTest : FunSpec</ID>
+    <ID>LongMethod:JavaScriptGrammar.kt:JavaScriptGrammar$open fun forInStatement: Rule&lt;Statement></ID>
+    <ID>LongMethod:JavaScriptGrammar.kt:JavaScriptGrammar$open fun topLevelItem: Rule&lt;Statement></ID>
+    <ID>MagicNumber:JavaScriptGrammar.kt:JavaScriptGrammar$16</ID>
+    <ID>MagicNumber:JavaScriptGrammar.kt:JavaScriptGrammar$18</ID>
+    <ID>MagicNumber:JavaScriptGrammar.kt:JavaScriptGrammar$255</ID>
+    <ID>MaxLineLength:FunctionExpression.kt:FunctionExpression.Parameters$fun withParameter</ID>
+    <ID>MaxLineLength:JavaScriptGrammar.kt:JavaScriptGrammar$TryCatch(tryBlock, if (catchParam.name.isEmpty()) none() else Some(catchParam), catchBlock, finallyBlock)</ID>
+    <ID>MaxLineLength:JavaScriptGrammar.kt:JavaScriptGrammar$oneOrMore(anyOfChars("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_$\u00E6\u00F8\u00E5\u00C6\u00D8\u00C5"))</ID>
+    <ID>MaxLineLength:JavaScriptGrammar.kt:JavaScriptGrammar$test(anyOfChars("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_$\u00E6\u00F8\u00E5\u00C6\u00D8\u00C5"))</ID>
+    <ID>MaxLineLength:JavaScriptGrammar.kt:JavaScriptGrammar$test(choice(comma, sequence(anyOfChars(" \t\r\n\u000B\u000C/"), oneOrMore(whitespace()), comma)))</ID>
+    <ID>MaxLineLength:JavaScriptGrammar.kt:JavaScriptGrammar$test(sequence(char('('), zeroOrMore(anyOfChars("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_$ ,=\"'[]{}\r\n\t\u000B\u000C")), char(')'), zeroOrMore(anyOfChars(" \t\r\n\u000B\u000C")), string("=>")))</ID>
+    <ID>MaxLineLength:JavaScriptGrammar.kt:JavaScriptGrammar$test(sequence(string("for"), zeroOrMore(whitespace()), char('('), zeroOrMore(whitespace()), optional(choice(string("var"), string("let"), string("const"))), zeroOrMore(whitespace()), identifier(), oneOrMore(whitespace()), string("in"), testNot(identifierChars())))</ID>
+    <ID>MaxLineLength:PerformanceBenchmarkTest.kt:PerformanceBenchmarkTest$val result = runBenchmark("realistic-date-and-ui-helpers", code, warmupIterations = 3, benchmarkIterations = 10)</ID>
+    <ID>MaxLineLength:PerformanceBenchmarkTest.kt:PerformanceBenchmarkTest$val result = runBenchmark("scaled-multi-function-script", scaledCode, warmupIterations = 3, benchmarkIterations = 10)</ID>
+    <ID>MaxLineLength:RegexTest.kt:RegexTest$RegexLiteral("^[a-z0-9_-]+@[a-z0-9.-]+\\.[a-z]{2,}\$", "imsuy").toCode() shouldBe "/^[a-z0-9_-]+@[a-z0-9.-]+\\.[a-z]{2,}\$/imsuy"</ID>
+    <ID>NewLineAtEndOfFile:ArithmeticExpression.kt:dk.rohdef.rfsimplejs.ast2.statement.binaryExpressions.ArithmeticExpression.kt</ID>
+    <ID>NewLineAtEndOfFile:ArithmeticTest.kt:dk.rohdef.rfsimplejs.ast2.binaryExpression.ArithmeticTest.kt</ID>
+    <ID>NewLineAtEndOfFile:ArrayTests.kt:dk.rohdef.rfsimplejs.ast2.literals.ArrayTests.kt</ID>
+    <ID>NewLineAtEndOfFile:Assignment.kt:dk.rohdef.rfsimplejs.ast2.statement.Assignment.kt</ID>
+    <ID>NewLineAtEndOfFile:BaseCaseTests.kt:dk.rohdef.rfsimplejs.ast2.BaseCaseTests.kt</ID>
+    <ID>NewLineAtEndOfFile:BinaryExpression.kt:dk.rohdef.rfsimplejs.ast2.statement.binaryExpressions.BinaryExpression.kt</ID>
+    <ID>NewLineAtEndOfFile:Boolean.kt:dk.rohdef.rfsimplejs.ast2.statement.literals.Boolean.kt</ID>
+    <ID>NewLineAtEndOfFile:BooleanLogicTest.kt:dk.rohdef.rfsimplejs.ast2.binaryExpression.BooleanLogicTest.kt</ID>
+    <ID>NewLineAtEndOfFile:BooleanTest.kt:dk.rohdef.rfsimplejs.ast2.literals.BooleanTest.kt</ID>
+    <ID>NewLineAtEndOfFile:BreakAndContinueTest.kt:dk.rohdef.rfsimplejs.ast2.BreakAndContinueTest.kt</ID>
+    <ID>NewLineAtEndOfFile:ChainedCallTest.kt:dk.rohdef.rfsimplejs.ast2.ChainedCallTest.kt</ID>
+    <ID>NewLineAtEndOfFile:Declaration.kt:dk.rohdef.rfsimplejs.ast2.Declaration.kt</ID>
+    <ID>NewLineAtEndOfFile:DeclarationTests.kt:dk.rohdef.rfsimplejs.ast2.DeclarationTests.kt</ID>
+    <ID>NewLineAtEndOfFile:Destructure.kt:dk.rohdef.rfsimplejs.ast2.statement.Destructure.kt</ID>
+    <ID>NewLineAtEndOfFile:Expression.kt:dk.rohdef.rfsimplejs.ast2.statement.Expression.kt</ID>
+    <ID>NewLineAtEndOfFile:FunctionCall.kt:dk.rohdef.rfsimplejs.ast2.statement.FunctionCall.kt</ID>
+    <ID>NewLineAtEndOfFile:FunctionCallTest.kt:dk.rohdef.rfsimplejs.ast2.FunctionCallTest.kt</ID>
+    <ID>NewLineAtEndOfFile:FunctionDefinitionTest.kt:dk.rohdef.rfsimplejs.ast2.FunctionDefinitionTest.kt</ID>
+    <ID>NewLineAtEndOfFile:IdentifierTest.kt:dk.rohdef.rfsimplejs.ast2.IdentifierTest.kt</ID>
+    <ID>NewLineAtEndOfFile:IfStatement.kt:dk.rohdef.rfsimplejs.ast2.statement.logic.IfStatement.kt</ID>
+    <ID>NewLineAtEndOfFile:JavaScriptGrammar.kt:dk.rohdef.rfsimplejs.grammar.JavaScriptGrammar.kt</ID>
+    <ID>NewLineAtEndOfFile:LambdaTests.kt:dk.rohdef.rfsimplejs.ast2.LambdaTests.kt</ID>
+    <ID>NewLineAtEndOfFile:LexicalLiteral.kt:dk.rohdef.rfsimplejs.ast2.statement.literals.LexicalLiteral.kt</ID>
+    <ID>NewLineAtEndOfFile:Literal.kt:dk.rohdef.rfsimplejs.ast2.statement.literals.Literal.kt</ID>
+    <ID>NewLineAtEndOfFile:LogicExpressionTest.kt:dk.rohdef.rfsimplejs.ast2.LogicExpressionTest.kt</ID>
+    <ID>NewLineAtEndOfFile:LogicStatement.kt:dk.rohdef.rfsimplejs.ast2.statement.logic.LogicStatement.kt</ID>
+    <ID>NewLineAtEndOfFile:Null.kt:dk.rohdef.rfsimplejs.ast2.statement.literals.Null.kt</ID>
+    <ID>NewLineAtEndOfFile:NullTest.kt:dk.rohdef.rfsimplejs.ast2.literals.NullTest.kt</ID>
+    <ID>NewLineAtEndOfFile:Number.kt:dk.rohdef.rfsimplejs.ast2.statement.literals.Number.kt</ID>
+    <ID>NewLineAtEndOfFile:NumberTests.kt:dk.rohdef.rfsimplejs.ast2.literals.NumberTests.kt</ID>
+    <ID>NewLineAtEndOfFile:ObjectTests.kt:dk.rohdef.rfsimplejs.ast2.literals.ObjectTests.kt</ID>
+    <ID>NewLineAtEndOfFile:ParserEvents.kt:dk.rohdef.rfsimplejs.ParserEvents.kt</ID>
+    <ID>NewLineAtEndOfFile:ParserSpec.kt:dk.rohdef.rfsimplejs.ParserSpec.kt</ID>
+    <ID>NewLineAtEndOfFile:PostfixExpression.kt:dk.rohdef.rfsimplejs.ast2.statement.PostfixExpression.kt</ID>
+    <ID>NewLineAtEndOfFile:PostfixTest.kt:dk.rohdef.rfsimplejs.ast2.prefixExpression.PostfixTest.kt</ID>
+    <ID>NewLineAtEndOfFile:PrefixExpression.kt:dk.rohdef.rfsimplejs.ast2.statement.PrefixExpression.kt</ID>
+    <ID>NewLineAtEndOfFile:RegexTest.kt:dk.rohdef.rfsimplejs.ast2.literals.RegexTest.kt</ID>
+    <ID>NewLineAtEndOfFile:Return.kt:dk.rohdef.rfsimplejs.ast2.statement.Return.kt</ID>
+    <ID>NewLineAtEndOfFile:Statement.kt:dk.rohdef.rfsimplejs.ast2.statement.Statement.kt</ID>
+    <ID>NewLineAtEndOfFile:StringLiteral.kt:dk.rohdef.rfsimplejs.ast2.statement.literals.StringLiteral.kt</ID>
+    <ID>NewLineAtEndOfFile:StringTest.kt:dk.rohdef.rfsimplejs.ast2.literals.StringTest.kt</ID>
+    <ID>NewLineAtEndOfFile:SyntaticLiteral.kt:dk.rohdef.rfsimplejs.ast2.statement.literals.SyntaticLiteral.kt</ID>
+    <ID>NewLineAtEndOfFile:TemplateLiteral.kt:dk.rohdef.rfsimplejs.ast2.statement.literals.TemplateLiteral.kt</ID>
+    <ID>NewLineAtEndOfFile:TernaryExpression.kt:dk.rohdef.rfsimplejs.ast2.statement.logic.TernaryExpression.kt</ID>
+    <ID>NewLineAtEndOfFile:TestExtensions.kt:dk.rohdef.rfsimplejs.TestExtensions.kt</ID>
+    <ID>NewLineAtEndOfFile:Undefined.kt:dk.rohdef.rfsimplejs.ast2.statement.literals.Undefined.kt</ID>
+    <ID>TooManyFunctions:JavaScriptGrammar.kt:JavaScriptGrammar : AbstractGrammar</ID>
+    <ID>WildcardImport:ALittleMoreTest.kt:import dk.rohdef.rfsimplejs.ast2.statement.*</ID>
+    <ID>WildcardImport:ALittleMoreTest.kt:import dk.rohdef.rfsimplejs.ast2.statement.logic.*</ID>
+    <ID>WildcardImport:ArithmeticTest.kt:import dk.rohdef.rfsimplejs.ast2.statement.literals.*</ID>
+    <ID>WildcardImport:BitwiseTest.kt:import dk.rohdef.rfsimplejs.ast2.statement.literals.*</ID>
+    <ID>WildcardImport:BooleanLogicTest.kt:import dk.rohdef.rfsimplejs.ast2.statement.literals.*</ID>
+    <ID>WildcardImport:BreakAndContinueTest.kt:import dk.rohdef.rfsimplejs.ast2.statement.*</ID>
+    <ID>WildcardImport:CommentTest.kt:import dk.rohdef.rfsimplejs.ast2.statement.*</ID>
+    <ID>WildcardImport:ForInTest.kt:import dk.rohdef.rfsimplejs.ast2.statement.*</ID>
+    <ID>WildcardImport:FunctionDefinitionTest.kt:import dk.rohdef.rfsimplejs.ast2.statement.*</ID>
+    <ID>WildcardImport:JavaScriptGrammar.kt:import dk.rohdef.rfsimplejs.ast2.statement.*</ID>
+    <ID>WildcardImport:JavaScriptGrammar.kt:import dk.rohdef.rfsimplejs.ast2.statement.literals.*</ID>
+    <ID>WildcardImport:JavaScriptGrammar.kt:import dk.rohdef.rfsimplejs.ast2.statement.logic.*</ID>
+    <ID>WildcardImport:LambdaTests.kt:import dk.rohdef.rfsimplejs.ast2.statement.*</ID>
+    <ID>WildcardImport:LambdaTests.kt:import dk.rohdef.rfsimplejs.ast2.statement.literals.*</ID>
+    <ID>WildcardImport:LogicExpressionTest.kt:import dk.rohdef.rfsimplejs.ast2.statement.*</ID>
+    <ID>WildcardImport:SwitchTest.kt:import dk.rohdef.rfsimplejs.ast2.statement.*</ID>
+    <ID>WildcardImport:SwitchTest.kt:import dk.rohdef.rfsimplejs.ast2.statement.literals.*</ID>
+    <ID>WildcardImport:TemplateLiteralTests.kt:import dk.rohdef.rfsimplejs.ast2.statement.literals.*</ID>
+  </CurrentIssues>
+</SmellBaseline>

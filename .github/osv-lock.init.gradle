@@ -1,0 +1,21 @@
+gradle.rootProject { project ->
+    project.dependencyLocking.lockFile = project.file('.github/gradle.lockfile')
+    def scannedConfigurations = [
+        'jvmCompileClasspath', 'jvmRuntimeClasspath',
+        'jvmTestCompileClasspath', 'jvmTestRuntimeClasspath'
+    ]
+    project.configurations.configureEach {
+        if (name in scannedConfigurations) {
+            resolutionStrategy.activateDependencyLocking()
+        }
+    }
+    project.tasks.register('resolveOsvDependencies') {
+        notCompatibleWithConfigurationCache('Resolves configurations at execution time')
+        doLast {
+            if (!gradle.startParameter.writeDependencyLocks) {
+                throw new GradleException('Run resolveOsvDependencies with --write-locks')
+            }
+            scannedConfigurations.each { project.configurations.getByName(it).resolve() }
+        }
+    }
+}

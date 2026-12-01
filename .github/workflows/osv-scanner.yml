@@ -1,0 +1,32 @@
+name: OSV-Scanner
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-provider: basic
+      - name: Resolve JVM dependencies
+        run: |
+          ./gradlew --init-script .github/osv-lock.init.gradle resolveOsvDependencies --write-locks
+          test -s .github/gradle.lockfile
+      - name: Scan resolved dependencies
+        uses: google/osv-scanner-action/osv-scanner-action@v2.7.1
+        with:
+          scan-args: --lockfile=.github/gradle.lockfile

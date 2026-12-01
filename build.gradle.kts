@@ -5,12 +5,18 @@ plugins {
     id("io.kotest") version "6.2.7"
     id("com.google.devtools.ksp") version "2.3.14"
     id("org.jetbrains.dokka") version "2.3.0"
+    id("dev.detekt") version "2.0.0-alpha.6"
 }
 
 group = "dk.rohdef.rfjs"
 version = "1.0-SNAPSHOT"
 
 description = "A simple JavaScript parser for data extraction and analysis"
+
+detekt {
+    source.setFrom("src")
+    baseline = file("detekt-baseline.xml")
+}
 
 repositories {
     mavenLocal()
