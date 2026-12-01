@@ -13,8 +13,12 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
@@ -22,6 +26,16 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
         with:
           cache-provider: basic
+      - name: Calculate build version
+        id: version
+        run: |
+          version=$(./gradlew -q printVersion)
+          printf 'version=%s\n' "$version" >> "$GITHUB_OUTPUT"
+          printf '### Build version\n\n`%s`\n' "$version" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Build version ${{ steps.version.outputs.version }}
+        run: printf 'Building version %s\n' "$BUILD_VERSION"
+        env:
+          BUILD_VERSION: ${{ steps.version.outputs.version }}
       - name: Build
         run: ./gradlew build
       - name: Show test results
@@ -93,11 +107,13 @@ jobs:
       - name: Check job results
         env:
           BUILD_RESULT: ${{ needs.build.result }}
+          BUILD_VERSION: ${{ needs.build.outputs.version }}
           OSV_RESULT: ${{ needs.osv.result }}
           SEMGREP_RESULT: ${{ needs.semgrep.result }}
         run: |
           {
             printf '### Build and security summary\n\n'
+            printf 'Build version: `%s`\n\n' "${BUILD_VERSION:-unavailable}"
             printf '| Check | Result |\n| --- | --- |\n'
             printf '| Build and tests | %s |\n| OSV dependency scan | %s |\n| Semgrep source scan | %s |\n' "$BUILD_RESULT" "$OSV_RESULT" "$SEMGREP_RESULT"
             printf '\nSee the corresponding job logs for scan details.\n'

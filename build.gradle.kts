@@ -9,9 +9,16 @@ plugins {
 }
 
 group = "dk.rohdef.rfjs"
-version = "1.0-SNAPSHOT"
+version = providers.exec {
+    workingDir(rootProject.projectDir)
+    commandLine("python3", rootProject.file("scripts/semver.py"))
+}.standardOutput.asText.get().trim()
 
 description = "A simple JavaScript parser for data extraction and analysis"
+
+tasks.register("printVersion") {
+    doLast { println(project.version) }
+}
 
 detekt {
     source.setFrom("src")

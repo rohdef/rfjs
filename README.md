@@ -6,6 +6,10 @@ RF Simple JS parses JavaScript into a simple abstract syntax tree (AST) for data
 
 TBD.
 
+## Versioning
+
+Builds require Git history and Python 3. Stable releases use `vMAJOR.MINOR.PATCH` tags; subsequent commits produce prerelease versions. Conventional Commits select the next major (breaking change), minor (`feat`), or patch (`fix` or other commits) version. Before the first tag, the base version is `1.0.0`.
+
 ## Quickstart
 
 ```kotlin
